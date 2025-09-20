@@ -1,0 +1,69 @@
+{% extends "admin/base_site.html" %}
+{% block title %}Статистика галереи{% endblock %}
+
+{% block content %}
+<h1>Статистика галереи</h1>
+<p><small>Период: c {{ since }} по {{ now }}</small></p>
+
+<div class="module">
+  <h2>Сводка по статусам</h2>
+  <table class="adminlist">
+    <thead><tr><th>Статус</th><th>Количество</th></tr></thead>
+    <tbody>
+    {% for row in status_counts %}
+      <tr><td>{{ row.status }}</td><td>{{ row.cnt }}</td></tr>
+    {% empty %}
+      <tr><td colspan="2">Нет данных</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="module">
+  <h2>Загрузки по дням (последние 30 дней)</h2>
+  <table class="adminlist">
+    <thead><tr><th>Дата</th><th>Фото</th></tr></thead>
+    <tbody>
+    {% for row in by_date %}
+      <tr><td>{{ row.day }}</td><td>{{ row.cnt }}</td></tr>
+    {% empty %}
+      <tr><td colspan="2">Нет данных</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="module">
+  <h2>Топ-категории</h2>
+  <table class="adminlist">
+    <thead><tr><th>Категория</th><th>Фото</th></tr></thead>
+    <tbody>
+    {% for c in top_cats %}
+      <tr><td>{{ c.name }}</td><td>{{ c.pcnt }}</td></tr>
+    {% empty %}
+      <tr><td colspan="2">Нет данных</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="module">
+  <h2>Топ-авторы</h2>
+  <table class="adminlist">
+    <thead><tr><th>Пользователь</th><th>Фото</th></tr></thead>
+    <tbody>
+    {% for a in top_authors %}
+      <tr><td>{{ a.owner__username }}</td><td>{{ a.pcnt }}</td></tr>
+    {% empty %}
+      <tr><td colspan="2">Нет данных</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="module">
+  <h2>Активность</h2>
+  <p>Комментарии за 30 дней: <b>{{ comments_30d }}</b></p>
+  <p>Лайки на фото, загруженных за 30 дней: <b>{{ likes_30d }}</b></p>
+</div>
+{% endblock %}

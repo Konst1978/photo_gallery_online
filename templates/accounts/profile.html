@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Мой профиль — Фото Галерея Онлайн{% endblock %}
+{% block content %}
+  <h1>Мои фото</h1>
+
+  <div class="card" style="display:flex; gap:8px; align-items:center;">
+    {% if page_obj.has_previous %}
+      <a class="btn" href="?page={{ page_obj.previous_page_number }}&page_size={{ page_obj.paginator.per_page }}">← Назад</a>
+    {% endif %}
+    <span>Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+      <a class="btn" href="?page={{ page_obj.next_page_number }}&page_size={{ page_obj.paginator.per_page }}">Вперёд →</a>
+    {% endif %}
+  </div>
+
+  {% for p in photos %}
+    <div class="card">
+      <a href="{% url 'photo_detail' p.id %}">
+        <img src="{{ p.image.url }}" alt="{{ p.title }}">
+      </a>
+      <h3>{{ p.title }}</h3>
+      <small>Статус: {{ p.get_status_display }} · 👍 {{ p.likes_count }} · {{ p.created_at|date:"Y-m-d H:i" }}</small><br>
+      <a class="btn" href="{% url 'photo_detail' p.id %}">Открыть</a>
+      <a class="btn" href="{% url 'delete_my_photo' p.id %}">Удалить</a>
+    </div>
+  {% empty %}
+    <p>У вас пока нет фотографий.</p>
+  {% endfor %}
+{% endblock %}

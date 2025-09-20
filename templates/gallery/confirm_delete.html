@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Удаление — Фото Галерея Онлайн{% endblock %}
+{% block content %}
+  <h1>Удалить фото «{{ p.title }}»?</h1>
+  <div class="card">
+    <img src="{{ p.image.url }}" alt="{{ p.title }}">
+    <p>Действие необратимо.</p>
+    <form method="post">
+      {% csrf_token %}
+      <button class="btn" type="submit">Да, удалить</button>
+      <a class="btn" href="{% url 'account_profile' %}">Отмена</a>
+    </form>
+  </div>
+{% endblock %}

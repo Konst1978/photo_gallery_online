@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Галерея — Фото Галерея Онлайн{% endblock %}
+{% block content %}
+  <h1>Галерея</h1>
+  <form method="get" class="card">
+    <label>Категория:
+      <select name="category">
+        <option value="">— все —</option>
+        {% for c in categories %}
+          <option value="{{ c.id }}" {% if current_cat|default:'' == c.id|stringformat:'s' %}selected{% endif %}>{{ c.name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    &nbsp;&nbsp;
+    <label>Сортировка:
+      <select name="sort">
+        <option value="date" {% if sort == "date" %}selected{% endif %}>По дате</option>
+        <option value="popular" {% if sort == "popular" %}selected{% endif %}>По популярности</option>
+      </select>
+    </label>
+    &nbsp;&nbsp;
+    <button class="btn">Применить</button>
+  </form>
+
+  <div class="card" style="display:flex; gap:8px; align-items:center;">
+    {% if page_obj.has_previous %}
+      <a class="btn"
+         href="?{% if current_cat %}category={{ current_cat }}&{% endif %}sort={{ sort }}&page={{ page_obj.previous_page_number }}&page_size={{ page_size }}">← Назад</a>
+    {% endif %}
+    <span>Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+      <a class="btn"
+         href="?{% if current_cat %}category={{ current_cat }}&{% endif %}sort={{ sort }}&page={{ page_obj.next_page_number }}&page_size={{ page_size }}">Вперёд →</a>
+    {% endif %}
+    <span style="margin-left:auto">На странице:
+      <a class="btn" href="?{% if current_cat %}category={{ current_cat }}&{% endif %}sort={{ sort }}&page=1&page_size=12">12</a>
+      <a class="btn" href="?{% if current_cat %}category={{ current_cat }}&{% endif %}sort={{ sort }}&page=1&page_size=24">24</a>
+      <a class="btn" href="?{% if current_cat %}category={{ current_cat }}&{% endif %}sort={{ sort }}&page=1&page_size=48">48</a>
+    </span>
+  </div>
+
+  {% for p in photos %}
+    <div class="card">
+      <a href="{% url 'photo_detail' p.id %}">
+        <img src="{{ p.image.url }}" alt="{{ p.title }}">
+      </a>
+      <h3><a href="{% url 'photo_detail' p.id %}">{{ p.title }}</a></h3>
+      <small>Автор: {{ p.owner.username }} · 👍 {{ p.likes_count }} · {{ p.created_at|date:"Y-m-d H:i" }}</small><br>
+      <small>
+        Категории:
+        {% for c in p.categories.all %}
+          <a href="?category={{ c.id }}">{{ c.name }}</a>{% if not forloop.last %}, {% endif %}
+        {% empty %}—{% endfor %}
+      </small>
+    </div>
+  {% empty %}
+    <p>Нет фотографий.</p>
+  {% endfor %}
+{% endblock %}

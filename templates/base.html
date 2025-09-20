@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Фото Галерея Онлайн{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;margin:0;background:#0f1217;color:#D1D4DC}
+    a{color:#7aa2ff;text-decoration:none}
+    header,main,footer{max-width:1000px;margin:0 auto;padding:16px}
+    nav a{margin-right:12px}
+    .card{background:#151a21;padding:12px;border-radius:12px;margin:12px 0}
+    .btn{display:inline-block;padding:6px 12px;border-radius:8px;background:#1f2937;color:#fff}
+    .btn:hover{background:#374151}
+    input,select,textarea{background:#0b0f14;color:#D1D4DC;border:1px solid #2a2f38;border-radius:8px;padding:8px}
+    img{max-width:100%;border-radius:8px}
+  </style>
+  {% load static %}
+  {% block head %}{% endblock %}
+</head>
+<body>
+<header>
+  <nav>
+    <a href="/">Главная</a>
+    <a href="/upload/">Загрузить фото</a>
+    {% if user.is_authenticated %}
+      <span>Привет, {{ user.username }}!</span>
+      <a href="/account/profile/">Мои фото</a>
+      <a href="/account/logout/">Выход</a>
+    {% else %}
+      <a href="/account/login/">Вход</a>
+    {% endif %}
+    <a href="/admin/">Админка</a>
+  </nav>
+</header>
+<main>
+  {% block content %}{% endblock %}
+</main>
+<footer>
+  <small>© Фото Галерея Онлайн</small>
+</footer>
+</body>
+</html>

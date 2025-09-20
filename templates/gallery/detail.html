@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ p.title }} — Фото Галерея Онлайн{% endblock %}
+{% block content %}
+  <h1>{{ p.title }}</h1>
+  <div class="card">
+    <img src="{{ p.image.url }}" alt="{{ p.title }}">
+    <p>{{ p.description|linebreaksbr }}</p>
+    <p><small>Автор: {{ p.owner.username }} · Статус: {{ p.get_status_display }} · 👍 {{ p.likes_count }}</small></p>
+
+    {% if user.is_authenticated %}
+      <form method="post" style="display:inline">{% csrf_token %}
+        <button class="btn" name="like">Лайк</button>
+      </form>
+      <form method="post" style="display:inline">{% csrf_token %}
+        <button class="btn" name="unlike">Убрать лайк</button>
+      </form>
+    {% else %}
+      <p><a href="/account/login/">Войдите</a>, чтобы лайкать и комментировать</p>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h3>Комментарии</h3>
+    {% for c in p.comments.all %}
+      <p><b>{{ c.author.username }}</b>: {{ c.content }} <br><small>{{ c.created_at|date:"Y-m-d H:i" }}</small></p>
+    {% empty %}
+      <p>Пока нет комментариев.</p>
+    {% endfor %}
+
+    {% if user.is_authenticated %}
+      <form method="post">{% csrf_token %}
+        <textarea name="content" rows="3" placeholder="Напишите комментарий"></textarea><br>
+        <button class="btn" name="comment">Отправить</button>
+      </form>
+    {% endif %}
+  </div>
+{% endblock %}
